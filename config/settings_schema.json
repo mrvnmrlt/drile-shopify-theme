@@ -1,0 +1,20 @@
+[
+  {
+    "name": "Theme",
+    "settings": [
+      {
+        "type": "text",
+        "id": "announcement_text",
+        "label": "Announcement text",
+        "default": "Free shipping over $100"
+      },
+      {
+        "type": "color",
+        "id": "accent_color",
+        "label": "Accent color",
+        "default": "#111111"
+      }
+    ],
+    "blocks": []
+  }
+]

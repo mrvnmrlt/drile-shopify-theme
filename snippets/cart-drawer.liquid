@@ -1,0 +1,25 @@
+<div id="CartDrawer" class="cart-drawer" aria-hidden="true">
+  <div class="cart-drawer-panel">
+    <button class="cart-close" aria-label="Close cart">×</button>
+    <h3>Your cart</h3>
+    <div id="CartItems">
+      {% for item in cart.items %}
+      <div class="cart-item" data-key="{{ item.key }}">
+        <div class="ci-thumb">
+          <img src="{{ item.image | img_url: '100x' }}" alt="{{ item.product.title }}">
+        </div>
+        <div class="ci-meta">
+          <a href="{{ item.url }}">{{ item.product.title }}</a>
+          <div>{{ item.quantity }} × {{ item.final_line_price | money }}</div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    <div class="cart-footer">
+      <div class="cart-total">Total: <strong>{{ cart.total_price | money }}</strong></div>
+      <a class="btn" href="/cart">View cart</a>
+      <a class="btn btn-primary" href="/checkout">Checkout</a>
+    </div>
+  </div>
+  <div class="cart-drawer-backdrop"></div>
+</div>

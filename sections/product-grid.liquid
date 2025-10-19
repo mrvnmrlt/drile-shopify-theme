@@ -1,0 +1,27 @@
+<section class="product-grid-section">
+  <div class="wrap">
+    <h2>{{ section.settings.title }}</h2>
+    <div class="product-grid">
+      {% assign products = collections[section.settings.collection].products %}
+      {% for product in products limit: section.settings.limit %}
+        {% render 'product-card', product: product %}
+      {% endfor %}
+    </div>
+    {% if section.settings.view_more_link != blank %}
+      <div class="grid-footer"><a href="{{ section.settings.view_more_link }}" class="btn">View more</a></div>
+    {% endif %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Product Grid",
+  "settings":[
+    {"type":"text","id":"title","label":"Title","default":"Featured products"},
+    {"type":"collection","id":"collection","label":"Collection","default":"frontpage"},
+    {"type":"number","id":"limit","label":"Products to show","min":1,"max":48,"default":8},
+    {"type":"url","id":"view_more_link","label":"View more link"}
+  ],
+  "presets":[{"name":"Product Grid"}]
+}
+{% endschema %}

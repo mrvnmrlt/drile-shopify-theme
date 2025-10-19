@@ -1,0 +1,21 @@
+<header class="site-header">
+  <div class="wrap header-inner">
+    <div class="brand">
+      <a href="{{ shop.url }}">
+        {% if shop.logo %}<img src="{{ shop.logo | img_url: '200x' }}" alt="{{ shop.name }}">{% else %}{{ shop.name }}{% endif %}
+      </a>
+    </div>
+
+    <form action="/search" method="get" class="search-form" role="search">
+      <input name="q" type="search" placeholder="Search products..." aria-label="Search">
+    </form>
+
+    <nav class="site-nav">
+      <a href="/collections">Shop</a>
+      <a href="/pages/about">About</a>
+      <button id="cart-toggle" class="cart-toggle" aria-controls="CartDrawer" aria-expanded="false">
+        Cart (<span id="cart-count">{{ cart.item_count }}</span>)
+      </button>
+    </nav>
+  </div>
+</header>

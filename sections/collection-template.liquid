@@ -1,0 +1,17 @@
+<section class="collection-wrap wrap">
+  <h1>{{ collection.title }}</h1>
+  <div class="collection-grid">
+    {% for product in collection.products %}
+      {% render 'product-card', product: product %}
+    {% endfor %}
+  </div>
+  {{ paginate collection.products by 24 }}
+    <div class="pagination">
+      {% if paginate.previous %}<a href="{{ paginate.previous.url }}">Previous</a>{% endif %}
+      {% for part in paginate.parts %}
+        {% if part.is_link %}<a href="{{ part.url }}">{{ part.title }}</a>{% else %}<span>{{ part.title }}</span>{% endif %}
+      {% endfor %}
+      {% if paginate.next %}<a href="{{ paginate.next.url }}">Next</a>{% endif %}
+    </div>
+  {{ endpaginate }}
+</section>

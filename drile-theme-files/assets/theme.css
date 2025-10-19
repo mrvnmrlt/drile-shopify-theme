@@ -1,0 +1,36 @@
+/* Drile-style theme - expanded starter CSS */
+:root{--wrap:1200px;--accent:#111}
+*{box-sizing:border-box}
+body{font-family:Inter,system-ui,Arial,sans-serif;margin:0;color:#222;line-height:1.4}
+a{color:var(--accent)}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 16px}
+.header-inner{display:flex;align-items:center;justify-content:space-between;padding:12px 0}
+.brand img{height:40px}
+.search-form input{padding:8px 10px;width:260px;border:1px solid #ddd;border-radius:4px}
+.site-nav a, .site-nav button{margin-left:12px;text-decoration:none;color:#333;background:none;border:0}
+.hero-section{margin:20px 0}
+.hero-slides{position:relative;overflow:hidden}
+.hero-slide{min-height:420px;background-size:cover;background-position:center;display:flex;align-items:center;justify-content:flex-start;padding:40px}
+.hero-inner{background:rgba(255,255,255,.9);padding:24px;border-radius:6px;max-width:620px}
+.product-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px;margin:24px 0}
+.product-card{border:1px solid #eee;padding:12px;position:relative;background:#fff;display:flex;flex-direction:column;justify-content:space-between}
+.product-media img{width:100%;height:auto;display:block}
+.badge.sale{position:absolute;left:8px;top:8px;background:#e53935;color:#fff;padding:4px 8px;border-radius:3px;font-size:12px}
+.pc-body{padding:8px 0}
+.pc-actions{display:flex;gap:8px;margin-top:8px}
+.btn{display:inline-block;padding:8px 12px;border-radius:5px;border:1px solid #ddd;background:#fff;text-decoration:none}
+.btn-primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+.site-footer{background:#111;color:#fff;padding:32px 0;margin-top:40px}
+.product-main{display:grid;grid-template-columns:1fr 420px;gap:24px;padding:24px 0}
+.product-gallery .gallery-main img{width:100%;display:block;margin-bottom:8px}
+.product-summary h1{margin-top:0}
+.quick-view-modal, .cart-drawer{display:none}
+.quick-view-modal.active, .cart-drawer.active {display:block}
+.cart-drawer{position:fixed;right:0;top:0;bottom:0;width:360px;background:#fff;box-shadow:-4px 0 20px rgba(0,0,0,.15);z-index:9999}
+.cart-drawer .cart-drawer-backdrop{position:fixed;left:0;top:0;right:360px;bottom:0;background:rgba(0,0,0,.35)}
+.cart-drawer-panel{padding:16px;overflow:auto;height:100%}
+@media (max-width:900px){
+  .product-main{grid-template-columns:1fr; padding:12px}
+  .search-form input{width:140px}
+  .hero-inner{padding:16px}
+}

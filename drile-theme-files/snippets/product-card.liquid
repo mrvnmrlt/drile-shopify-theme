@@ -1,0 +1,24 @@
+<article class="product-card" data-product-id="{{ product.id }}">
+  <a class="pc-link" href="{{ product.url }}">
+    <div class="product-media">
+      {% assign img = product.featured_image | default: product.images.first %}
+      {% if img %}
+        <img src="{{ img | img_url: '600x' }}" alt="{{ product.title }}" loading="lazy">
+      {% endif %}
+      {% if product.compare_at_price > product.price %}
+        <span class="badge sale">Sale</span>
+      {% endif %}
+    </div>
+    <div class="pc-body">
+      <h3 class="product-title">{{ product.title }}</h3>
+      <div class="price-row">
+        <span class="price-current">{{ product.price | money }}</span>
+        {% if product.compare_at_price > product.price %}<span class="price-old">{{ product.compare_at_price | money }}</span>{% endif %}
+      </div>
+    </div>
+  </a>
+  <div class="pc-actions">
+    <button class="btn quick-view" data-product-handle="{{ product.handle }}">Quick view</button>
+    <button class="btn add-to-cart" data-variant-id="{{ product.variants.first.id }}">Add to cart</button>
+  </div>
+</article>

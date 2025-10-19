@@ -1,0 +1,32 @@
+<section class="hero-section" data-section-type="hero">
+  <div class="hero-slides js-hero">
+  {% for block in section.blocks %}
+    <div class="hero-slide" style="background-image:url({{ block.settings.image | img_url: '1600x' }})">
+      <div class="hero-inner">
+        <h2>{{ block.settings.heading }}</h2>
+        {% if block.settings.subheading %}<p>{{ block.settings.subheading }}</p>{% endif %}
+        {% if block.settings.button_text %}
+          <a class="btn" href="{{ block.settings.button_link }}">{{ block.settings.button_text }}</a>
+        {% endif %}
+      </div>
+    </div>
+  {% endfor %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Hero Slider",
+  "blocks": [
+    { "type": "slide", "name": "Slide", "settings": [
+      { "type": "image_picker","id":"image","label":"Background image"},
+      { "type": "text","id":"heading","label":"Heading"},
+      { "type": "text","id":"subheading","label":"Subheading"},
+      { "type": "url","id":"button_link","label":"Button link"},
+      { "type": "text","id":"button_text","label":"Button text"}
+    ]}
+  ],
+  "max_blocks": 6,
+  "presets": [{"name":"Hero Slider"}]
+}
+{% endschema %}

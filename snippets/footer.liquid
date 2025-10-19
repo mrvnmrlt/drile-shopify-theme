@@ -1,0 +1,19 @@
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div class="col">
+      <h4>About</h4>
+      <p>{{ shop.description | truncate: 150 }}</p>
+    </div>
+    <div class="col">
+      <h4>Contact</h4>
+      <p>Email: <a href="mailto:{{ shop.email }}">{{ shop.email }}</a></p>
+    </div>
+    <div class="col">
+      <h4>Follow</h4>
+      <p>Social links here</p>
+    </div>
+  </div>
+  <div class="wrap" style="text-align:center;padding-top:12px;color:#999;">
+    &copy; {{ 'now' | date: "%Y" }} {{ shop.name }}
+  </div>
+</footer>

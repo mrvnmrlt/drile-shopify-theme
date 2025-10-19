@@ -1,0 +1,31 @@
+<section class="product-main wrap">
+  <div class="product-gallery">
+    <div class="gallery-main">
+      {% for img in product.images %}
+        <img src="{{ img | img_url: '800x' }}" alt="{{ product.title }}" loading="lazy">
+      {% endfor %}
+    </div>
+  </div>
+  <div class="product-summary">
+    <h1>{{ product.title }}</h1>
+    <div class="price">{{ product.price | money }}</div>
+    <form id="AddToCartForm" class="product-form" data-product-id="{{ product.id }}">
+      {% if product.variants.size > 1 %}
+        <label>Variant</label>
+        <select name="id">
+          {% for v in product.variants %}
+            <option value="{{ v.id }}">{{ v.title }} — {{ v.price | money }}</option>
+          {% endfor %}
+        </select>
+      {% else %}
+        <input type="hidden" name="id" value="{{ product.variants.first.id }}">
+      {% endif %}
+      <label>Quantity</label>
+      <input type="number" name="quantity" value="1" min="1">
+      <button type="submit" class="btn btn-primary">Add to cart</button>
+    </form>
+    <div class="product-description">
+      {{ product.description }}
+    </div>
+  </div>
+</section>

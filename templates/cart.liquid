@@ -1,0 +1,14 @@
+<section class="wrap">
+  <h1>Your cart</h1>
+  {% if cart.item_count == 0 %}
+    <p>Your cart is empty.</p>
+  {% else %}
+    <ul>
+      {% for item in cart.items %}
+      <li>{{ item.quantity }} × <a href="{{ item.url }}">{{ item.product.title }}</a> — {{ item.final_line_price | money }}</li>
+      {% endfor %}
+    </ul>
+    <p>Total: {{ cart.total_price | money }}</p>
+    <a class="btn" href="/checkout">Checkout</a>
+  {% endif %}
+</section>

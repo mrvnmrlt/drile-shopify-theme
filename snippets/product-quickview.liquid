@@ -1,0 +1,15 @@
+<div class="qv-product">
+  <div class="qv-media">
+    {% if product.featured_image %}
+      <img src="{{ product.featured_image | img_url: '400x' }}" alt="{{ product.title }}">
+    {% endif %}
+  </div>
+  <div class="qv-meta">
+    <h2>{{ product.title }}</h2>
+    <div class="qv-price">{{ product.price | money }}</div>
+    <form class="qv-add" action="/cart/add" method="post">
+      <input type="hidden" name="id" value="{{ product.variants.first.id }}">
+      <button type="submit" class="btn btn-primary">Add to cart</button>
+    </form>
+  </div>
+</div>
